@@ -10,6 +10,22 @@ import warnings
 TOPPGENE_BASE_URL = "https://toppgene.cchmc.org/API"
 LOOKUP_URL = f"{TOPPGENE_BASE_URL}/lookup"
 ENRICH_URL = f"{TOPPGENE_BASE_URL}/enrich"
+TOPPGENE_TERMS_URL = "https://toppgene.cchmc.org/navigation/termsofuse.jsp"
+TERMS_NOTICE = (
+    "NOTE: scToppPy provides data via ToppGene. Any use of this data must adhere to\n"
+    f"ToppGene's Terms of Use. Please visit {TOPPGENE_TERMS_URL}\n"
+    "for more information."
+)
+_TERMS_NOTICE_SHOWN = False
+
+
+def show_terms_notice(force: bool = False) -> None:
+    """Show a one-time Terms of Use notice for ToppGene-backed data."""
+    global _TERMS_NOTICE_SHOWN
+    if _TERMS_NOTICE_SHOWN and not force:
+        return
+    warnings.warn(TERMS_NOTICE, UserWarning, stacklevel=2)
+    _TERMS_NOTICE_SHOWN = True
 
 
 class ToppFunAPI:
@@ -171,6 +187,7 @@ class ToppFunAPI:
             If `genes` is an AnnData object and this is not None, store parsed enrichment results
             in `genes.uns[key_added]`.
         """
+        show_terms_notice()
         gene_list = self._normalize_gene_input(genes, **kwargs)
         if not gene_list:
             raise ValueError("No valid genes found in input")

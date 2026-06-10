@@ -11,6 +11,8 @@ A Python wrapper for the ToppGene API that works with gene lists, pandas DataFra
 - Supports dotplots and term-network visualizations
 - Supports scoring ToppFun term gene sets with `scanpy.tl.score_genes`
 
+Please note: The use of any data from ToppGene is governed by their [Terms of Use](https://toppgene.cchmc.org/navigation/termsofuse.jsp).
+
 ## Installation
 
 ```bash
@@ -90,7 +92,6 @@ stp.plot_term_scores_umap(adata, list(multi_mapping.values()), cmap="viridis")
 ### Functions
 
 - `toppfun(genes, return_json=False, key_added="toppFun_results", **kwargs)`
-- `toppFun(...)` (camelCase alias)
 - `gene_lookup(genes, **kwargs)`
 - `enrich_to_dataframe(genes, **kwargs)`
 - `score_terms(adata, terms, uns_key="toppFun_results", **kwargs)`
@@ -125,4 +126,4 @@ It demonstrates:
 
 ## License
 
-MIT
+While scToppPy is shared with a MIT License, please understand the Terms of Use set by ToppGene, which can be found [here](https://toppgene.cchmc.org/navigation/termsofuse.jsp). Additionally, if data from ToppGene are used, please see the ToppGene citation notes [here](https://toppgene.cchmc.org/help/publications.jsp).
