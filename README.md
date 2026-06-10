@@ -14,6 +14,8 @@ A Python wrapper for the ToppGene API that works with gene lists, pandas DataFra
 ## Installation
 
 ```bash
+git clone https://github.com/bryanwgranger/scToppPy.git
+cd scToppPy
 pip install -e .
 ```
 
