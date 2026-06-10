@@ -1,0 +1,49 @@
+# OS files
+.DS_Store
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Packaging and build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Type checker/linter caches
+.mypy_cache/
+.ruff_cache/
+.pyre/
+
+# Notebook artifacts
+.ipynb_checkpoints/
+
+# IDE/editor settings
+.idea/
+.vscode/
+
+# Project outputs and generated files
+scanpy_sctopppy_output/
+*.png
+*.svg
+
+# Generated local exports
+example_toppgene_results.csv
+example_toppgene_summary.csv
+
+# Standalone top-level scripts (keep src/ and tests/ tracked)
+/*.py
